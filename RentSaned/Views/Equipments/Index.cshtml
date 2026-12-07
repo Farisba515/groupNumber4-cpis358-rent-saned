@@ -1,0 +1,56 @@
+@model IEnumerable<RentSaned.Models.Equipment>
+
+@{
+    ViewData["Title"] = "Equipment";
+}
+<!-- Equipments/Index.cshtml : shows all the equipment from the database -->
+
+<h1>Our Equipment</h1>
+
+<article>
+    <section>
+        <p>
+            <a asp-action="Create">Add New Equipment</a> |
+            <a asp-action="SearchForm">Search</a>
+        </p>
+        <table class="equipment">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Category</th>
+                    <th>Per Day (SAR)</th>
+                    <th>Per Week (SAR)</th>
+                    <th>Per Month (SAR)</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model) {
+                    <tr>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.name)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.category)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.dayPrice)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.weekPrice)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.monthPrice)
+                        </td>
+                        <td>
+                            <a asp-action="Edit" asp-route-id="@item.id">Edit</a> |
+                            <a asp-action="Details" asp-route-id="@item.id">Details</a> |
+                            <a asp-action="Delete" asp-route-id="@item.id">Delete</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        <p class="note">You must log in to add, edit or delete an item.</p>
+    </section>
+</article>

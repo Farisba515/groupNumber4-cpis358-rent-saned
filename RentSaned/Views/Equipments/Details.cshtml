@@ -1,0 +1,30 @@
+@model RentSaned.Models.Equipment
+
+@{
+    ViewData["Title"] = "Equipment Details";
+}
+<!-- Equipments/Details.cshtml : shows one item from the database -->
+
+<h1>Equipment Details</h1>
+
+<article>
+    <section>
+        <h2>Equipment</h2>
+        <dl>
+            <dt>Name</dt>
+            <dd>@Html.DisplayFor(model => model.name)</dd>
+            <dt>Category</dt>
+            <dd>@Html.DisplayFor(model => model.category)</dd>
+            <dt>Price per day (SAR)</dt>
+            <dd>@Html.DisplayFor(model => model.dayPrice)</dd>
+            <dt>Price per week (SAR)</dt>
+            <dd>@Html.DisplayFor(model => model.weekPrice)</dd>
+            <dt>Price per month (SAR)</dt>
+            <dd>@Html.DisplayFor(model => model.monthPrice)</dd>
+        </dl>
+        <p>
+            <a asp-action="Edit" asp-route-id="@Model?.id">Edit</a> |
+            <a asp-action="Index">Back to List</a>
+        </p>
+    </section>
+</article>
