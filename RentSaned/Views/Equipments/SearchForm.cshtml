@@ -1,0 +1,23 @@
+@{
+    ViewData["Title"] = "Search";
+}
+<!-- Equipments/SearchForm.cshtml : search for an item by its name or category -->
+
+<h1>Search for Equipment</h1>
+
+<article>
+    <section>
+        <form asp-action="ShowSearchFormResult">
+            <p>
+                <label for="SearchEquipment">Name or category:</label><br>
+                <input id="SearchEquipment" name="SearchEquipment" placeholder="e.g. Wheelchair or Mobility" size="30">
+            </p>
+            <p>
+                <input type="submit" value="Search">
+            </p>
+        </form>
+        <p>
+            <a asp-action="Index">Back to List</a>
+        </p>
+    </section>
+</article>
