@@ -12,10 +12,7 @@
 
         <p id="formFeedback" class="feedback"></p>
 
-        @if (ViewBag.message != null)
-        {
-            <p class="error">@ViewBag.message</p>
-        }
+        <p class="error">@ViewBag.message</p>
 
         <form method="post" asp-action="SignUp" autocomplete="on" onsubmit="return validateSignUpForm();">
 

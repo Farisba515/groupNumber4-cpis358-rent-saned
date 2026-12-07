@@ -106,7 +106,11 @@ public class HomeController : Controller
     public IActionResult Login()
     {
         // read the cookie to show the last user name
-        ViewBag.lastUser = Request.Cookies["userName"];
+        var lastUser = Request.Cookies["userName"];
+        if (lastUser != null && lastUser != "guest")
+        {
+            ViewBag.lastUser = "Last time you logged in as: " + lastUser;
+        }
         return View();
     }
 
