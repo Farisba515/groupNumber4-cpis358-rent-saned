@@ -1,0 +1,46 @@
+﻿<!DOCTYPE html>
+<!-- _Layout.cshtml : Master page of Rent Saned (same header, menu and footer on every page) -->
+<!-- CPIS-358 Faris Boker & Abdullah Mujalled -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="Rent Saned - rent medical equipment such as wheelchairs, crutches and walkers in Jeddah">
+    <meta name="keywords" content="medical equipment, rent, wheelchair, crutches, walker, hospital bed, Jeddah">
+    <meta name="author" content="Faris Boker, Abdullah Mujalled">
+    <title>Rent Saned - @ViewData["Title"]</title>
+
+    <link rel="stylesheet" type="text/css" href="~/css/Style.css">
+    <script src="~/js/script.js"></script>
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body>
+
+    <header>
+        <img src="~/images/banner.png" alt="Rent Saned banner" width="1500" height="300" usemap="#bannermap">
+        <map name="bannermap">
+            <area shape="rect" coords="0,0,3000,600" href="/Home/About" alt="About Rent Saned">
+        </map>
+        <nav>
+            <ul>
+                <li><a asp-controller="Home" asp-action="Index">Home</a></li>
+                <li><a asp-controller="Home" asp-action="About">About Us</a></li>
+                <li><a asp-controller="Equipments" asp-action="Index">Equipment</a></li>
+                <li><a asp-controller="Equipments" asp-action="SearchForm">Search</a></li>
+                <li><a asp-controller="Home" asp-action="Login">Login</a></li>
+                <li><a asp-controller="Home" asp-action="SignUp">Sign Up</a></li>
+                <li><a asp-controller="Account" asp-action="Index">My Account</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    @RenderBody()
+
+    <footer>
+        <p>&copy; 2026 Rent Saned. All rights reserved.</p>
+        <address>Contact us: <a href="mailto:info@rentsaned.com">info@rentsaned.com</a> | Jeddah, Saudi Arabia</address>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
