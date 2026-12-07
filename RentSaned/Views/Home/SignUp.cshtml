@@ -1,0 +1,99 @@
+@{
+    ViewData["Title"] = "Sign Up";
+}
+<!-- SignUp.cshtml : Sign Up page of Rent Saned -->
+
+<h1>Create an Account</h1>
+
+<article>
+    <section>
+        <h2>Registration Form</h2>
+        <p>Please fill out this form to register and begin renting certified medical equipment:</p>
+
+        <p id="formFeedback" class="feedback"></p>
+
+        @if (ViewBag.message != null)
+        {
+            <p class="error">@ViewBag.message</p>
+        }
+
+        <form method="post" asp-action="SignUp" autocomplete="on" onsubmit="return validateSignUpForm();">
+
+            <p>
+                <input type="hidden" name="form_type" value="new_customer_registration">
+            </p>
+
+            <p>
+                <label for="fullName">Full Name:</label><br>
+                <input type="text" id="fullName" name="fullName" placeholder="First and Last Name" size="30" maxlength="40" autofocus>
+            </p>
+
+            <p>
+                <label for="userEmail">Email Address:</label><br>
+                <input type="email" id="userEmail" name="email" placeholder="name@domain.com" size="30">
+            </p>
+
+            <p>
+                <label for="userPhone">Phone Number (Format: 050-123-4567):</label><br>
+                <input type="tel" id="userPhone" name="phone" placeholder="050-123-4567" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}">
+            </p>
+
+            <p>
+                <label for="userPassword">Create Password:</label><br>
+                <input type="password" id="userPassword" name="password" placeholder="Enter secure password" size="30" maxlength="20" autocomplete="off">
+            </p>
+
+            <p>
+                <label for="birthDate">Date of Birth:</label><br>
+                <input type="date" id="birthDate" name="birthDate">
+            </p>
+
+            <p>
+                <label for="citySelect">City / Region:</label><br>
+                <select id="citySelect" name="city">
+                    <option value="Jeddah">Jeddah</option>
+                    <option value="Makkah">Makkah</option>
+                    <option value="Thuwal">Thuwal</option>
+                </select>
+            </p>
+
+            <p>
+                <label for="districtChoice">Preferred Delivery District (Type or select):</label><br>
+                <input type="text" id="districtChoice" name="district" placeholder="Select or type district" list="districts">
+                <datalist id="districts">
+                    <option value="Al-Safa"></option>
+                    <option value="Al-Rawdah"></option>
+                    <option value="Al-Zahra"></option>
+                    <option value="Al-Hamra"></option>
+                    <option value="Al-Marwah"></option>
+                    <option value="Al-Salamah"></option>
+                </datalist>
+            </p>
+
+            <p>
+                <strong>Account Type:</strong><br>
+                <input type="radio" id="typeIndividual" name="accountType" value="Individual" checked>
+                <label for="typeIndividual">Individual Patient / Family Caregiver</label><br>
+                <input type="radio" id="typeClinic" name="accountType" value="Clinic">
+                <label for="typeClinic">Healthcare Clinic / Rehabilitation Center</label>
+            </p>
+
+            <p>
+                <label for="deliveryNotes">Special Delivery Instructions / Address Details:</label><br>
+                <textarea id="deliveryNotes" name="notes" rows="4" cols="35"></textarea>
+            </p>
+
+            <p>
+                <input type="checkbox" id="termsAgree" name="terms" value="accepted">
+                <label for="termsAgree">I agree to the sanitation and security deposit terms.</label>
+            </p>
+
+            <p>
+                <input type="submit" value="Register">
+                <input type="reset" value="Clear">
+            </p>
+        </form>
+
+        <p class="note">Already have an account? <a asp-controller="Home" asp-action="Login">Log in here</a>.</p>
+    </section>
+</article>

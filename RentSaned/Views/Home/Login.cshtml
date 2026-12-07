@@ -1,0 +1,46 @@
+@{
+    ViewData["Title"] = "Login";
+}
+<!-- Login.cshtml : Login page of Rent Saned -->
+
+<h1>User Login</h1>
+
+<article>
+    <section>
+        <h2>Access Your Account</h2>
+        <p id="loginFeedback" class="feedback">Please enter your registered credentials to manage your active rentals:</p>
+
+        @if (ViewBag.message != null)
+        {
+            <p class="error">@ViewBag.message</p>
+        }
+        @if (ViewBag.lastUser != null && ViewBag.lastUser != "guest")
+        {
+            <p class="note">Last time you logged in as: @ViewBag.lastUser</p>
+        }
+
+        <form method="post" asp-action="Login" onsubmit="return validateLoginForm();">
+
+            <p>
+                <input type="hidden" name="form_type" value="customer_login">
+            </p>
+
+            <p>
+                <label for="userEmail">Email Address:</label><br>
+                <input type="email" id="userEmail" name="email" placeholder="name@domain.com" size="30" autocomplete="off" autofocus>
+            </p>
+
+            <p>
+                <label for="userPassword">Password:</label><br>
+                <input type="password" id="userPassword" name="password" placeholder="Enter password" size="30" maxlength="25" autocomplete="off">
+            </p>
+
+            <p>
+                <input type="submit" value="Submit">
+                <input type="reset" value="Clear">
+            </p>
+        </form>
+
+        <p class="note">Don't have an account? <a asp-controller="Home" asp-action="SignUp">Sign up here</a>.</p>
+    </section>
+</article>
