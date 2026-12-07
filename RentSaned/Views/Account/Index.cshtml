@@ -1,0 +1,33 @@
+@{
+    ViewData["Title"] = "My Account";
+    var cookies = Context.Request.Cookies;
+}
+<!-- Account/Index.cshtml : shows the Cookies and the Session values -->
+
+<h1>Account Information</h1>
+
+<article>
+    <section>
+        <h2>Cookie Values</h2>
+        <ul class="cookies">
+            @foreach (var c in cookies)
+            {
+                <li>@c.Key : @c.Value</li>
+            }
+        </ul>
+    </section>
+
+    <section>
+        <h2>Session Values</h2>
+        <ul>
+            <li>Session id : @ViewBag.sessionId</li>
+            <li>User name : @ViewBag.sessionUserName</li>
+            <li>Email : @ViewBag.sessionEmail</li>
+        </ul>
+    </section>
+
+    <p class="center">
+        <a asp-controller="Home" asp-action="Logout">Logout</a> |
+        <a href="@Url.Action("Index", "Home")">Back to Home</a>
+    </p>
+</article>
