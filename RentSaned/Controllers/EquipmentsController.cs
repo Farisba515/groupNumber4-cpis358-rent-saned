@@ -19,9 +19,21 @@ namespace RentSaned.Controllers
             _context = context;
         }
 
+        // check if the logged in user is one of the admins (Session)
+        private bool IsAdmin()
+        {
+            var email = HttpContext.Session.GetString("email");
+            if (email == "faris515@gmail.com" || email == "abdullah515@gmail.com")
+            {
+                return true;
+            }
+            return false;
+        }
+
         // GET: Equipments
         public async Task<IActionResult> Index()
         {
+            ViewBag.isAdmin = IsAdmin();
             return _context.Equipment != null ?
                         View(await _context.Equipment.ToListAsync()) :
                         Problem("Entity set 'ApplicationDbContext.Equipment'  is null.");
@@ -40,6 +52,8 @@ namespace RentSaned.Controllers
             {
                 SearchEquipment = "";
             }
+
+            ViewBag.isAdmin = IsAdmin();
 
             return _context.Equipment != null ?
                         View("Index", await _context.Equipment.Where(j => j.name.Contains(SearchEquipment) || j.category.Contains(SearchEquipment)).ToListAsync()) :
@@ -61,14 +75,15 @@ namespace RentSaned.Controllers
                 return NotFound();
             }
 
+            ViewBag.isAdmin = IsAdmin();
             return View(equipment);
         }
 
         // GET: Equipments/Create
         public IActionResult Create()
         {
-            // only a logged in user can add a new item (Session)
-            if (HttpContext.Session.GetString("username") == null || HttpContext.Session.GetString("username") == "guest")
+            // only the admins can add a new item (Session)
+            if (IsAdmin() == false)
             {
                 return RedirectToAction("Login", "Home");
             }
@@ -80,7 +95,7 @@ namespace RentSaned.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("id,name,category,dayPrice,weekPrice,monthPrice")] Equipment equipment)
         {
-            if (HttpContext.Session.GetString("username") == null || HttpContext.Session.GetString("username") == "guest")
+            if (IsAdmin() == false)
             {
                 return RedirectToAction("Login", "Home");
             }
@@ -97,8 +112,8 @@ namespace RentSaned.Controllers
         // GET: Equipments/Edit/5
         public async Task<IActionResult> Edit(int? id)
         {
-            // only a logged in user can edit an item (Session)
-            if (HttpContext.Session.GetString("username") == null || HttpContext.Session.GetString("username") == "guest")
+            // only the admins can edit an item (Session)
+            if (IsAdmin() == false)
             {
                 return RedirectToAction("Login", "Home");
             }
@@ -121,7 +136,7 @@ namespace RentSaned.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, [Bind("id,name,category,dayPrice,weekPrice,monthPrice")] Equipment equipment)
         {
-            if (HttpContext.Session.GetString("username") == null || HttpContext.Session.GetString("username") == "guest")
+            if (IsAdmin() == false)
             {
                 return RedirectToAction("Login", "Home");
             }
@@ -157,8 +172,8 @@ namespace RentSaned.Controllers
         // GET: Equipments/Delete/5
         public async Task<IActionResult> Delete(int? id)
         {
-            // only a logged in user can delete an item (Session)
-            if (HttpContext.Session.GetString("username") == null || HttpContext.Session.GetString("username") == "guest")
+            // only the admins can delete an item (Session)
+            if (IsAdmin() == false)
             {
                 return RedirectToAction("Login", "Home");
             }
@@ -183,7 +198,7 @@ namespace RentSaned.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            if (HttpContext.Session.GetString("username") == null || HttpContext.Session.GetString("username") == "guest")
+            if (IsAdmin() == false)
             {
                 return RedirectToAction("Login", "Home");
             }
