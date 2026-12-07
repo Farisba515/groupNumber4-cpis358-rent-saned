@@ -105,11 +105,14 @@ public class HomeController : Controller
     // GET: Home/Login
     public IActionResult Login()
     {
-        // read the cookie to show the last user name
-        var lastUser = Request.Cookies["userName"];
-        if (lastUser != null && lastUser != "guest")
+        // read the cookies to show the last user name
+        var cookies = Request.Cookies;
+        foreach (var c in cookies)
         {
-            ViewBag.lastUser = "Last time you logged in as: " + lastUser;
+            if (c.Key == "userName" && c.Value != "guest")
+            {
+                ViewBag.lastUser = "Last time you logged in as: " + c.Value;
+            }
         }
         return View();
     }
@@ -146,6 +149,6 @@ public class HomeController : Controller
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     public IActionResult Error()
     {
-        return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+        return View(new ErrorViewModel { RequestId = HttpContext.TraceIdentifier });
     }
 }

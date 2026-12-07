@@ -166,14 +166,7 @@ namespace RentSaned.Controllers
                 }
                 catch (DbUpdateConcurrencyException)
                 {
-                    if (!EquipmentExists(equipment.id))
-                    {
-                        return NotFound();
-                    }
-                    else
-                    {
-                        throw;
-                    }
+                    return NotFound();
                 }
                 return RedirectToAction(nameof(Index));
             }
@@ -226,11 +219,6 @@ namespace RentSaned.Controllers
 
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
-        }
-
-        private bool EquipmentExists(int id)
-        {
-            return (_context.Equipment?.Any(e => e.id == id)).GetValueOrDefault();
         }
     }
 }
