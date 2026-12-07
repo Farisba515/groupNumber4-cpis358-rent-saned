@@ -30,10 +30,21 @@ namespace RentSaned.Controllers
             return false;
         }
 
+        // make a list for the admin links: one item for an admin, empty for other users
+        private List<string> AdminLinks()
+        {
+            List<string> links = new List<string>();
+            if (IsAdmin())
+            {
+                links.Add("admin");
+            }
+            return links;
+        }
+
         // GET: Equipments
         public async Task<IActionResult> Index()
         {
-            ViewBag.isAdmin = IsAdmin();
+            ViewBag.adminLinks = AdminLinks();
             return _context.Equipment != null ?
                         View(await _context.Equipment.ToListAsync()) :
                         Problem("Entity set 'ApplicationDbContext.Equipment'  is null.");
@@ -53,7 +64,7 @@ namespace RentSaned.Controllers
                 SearchEquipment = "";
             }
 
-            ViewBag.isAdmin = IsAdmin();
+            ViewBag.adminLinks = AdminLinks();
 
             return _context.Equipment != null ?
                         View("Index", await _context.Equipment.Where(j => j.name.Contains(SearchEquipment) || j.category.Contains(SearchEquipment)).ToListAsync()) :
@@ -75,7 +86,7 @@ namespace RentSaned.Controllers
                 return NotFound();
             }
 
-            ViewBag.isAdmin = IsAdmin();
+            ViewBag.adminLinks = AdminLinks();
             return View(equipment);
         }
 

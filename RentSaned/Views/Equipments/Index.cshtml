@@ -10,7 +10,7 @@
 <article>
     <section>
         <p>
-            @if (ViewBag.isAdmin == true)
+            @foreach (var link in ViewBag.adminLinks)
             {
                 <a asp-action="Create">Add New Equipment</a> <span>|</span>
             }
@@ -46,12 +46,12 @@
                             @Html.DisplayFor(modelItem => item.monthPrice)
                         </td>
                         <td>
-                            @if (ViewBag.isAdmin == true)
+                            @foreach (var link in ViewBag.adminLinks)
                             {
                                 <a asp-action="Edit" asp-route-id="@item.id">Edit</a> <span>|</span>
                             }
                             <a asp-action="Details" asp-route-id="@item.id">Details</a>
-                            @if (ViewBag.isAdmin == true)
+                            @foreach (var link in ViewBag.adminLinks)
                             {
                                 <span>|</span> <a asp-action="Delete" asp-route-id="@item.id">Delete</a>
                             }
@@ -60,6 +60,5 @@
                 }
             </tbody>
         </table>
-        <p class="note">Only the website admins can add, edit or delete an item.</p>
     </section>
 </article>
