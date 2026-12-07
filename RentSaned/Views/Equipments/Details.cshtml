@@ -10,20 +10,13 @@
 <article>
     <section>
         <h2>Equipment</h2>
-        <dl>
-            <dt>Name</dt>
-            <dd>@Html.DisplayFor(model => model.name)</dd>
-            <dt>Category</dt>
-            <dd>@Html.DisplayFor(model => model.category)</dd>
-            <dt>Price per day (SAR)</dt>
-            <dd>@Html.DisplayFor(model => model.dayPrice)</dd>
-            <dt>Price per week (SAR)</dt>
-            <dd>@Html.DisplayFor(model => model.weekPrice)</dd>
-            <dt>Price per month (SAR)</dt>
-            <dd>@Html.DisplayFor(model => model.monthPrice)</dd>
-        </dl>
+        <p><strong>Name:</strong> @Html.DisplayFor(model => model.name)</p>
+        <p><strong>Category:</strong> @Html.DisplayFor(model => model.category)</p>
+        <p><strong>Price per day (SAR):</strong> @Html.DisplayFor(model => model.dayPrice)</p>
+        <p><strong>Price per week (SAR):</strong> @Html.DisplayFor(model => model.weekPrice)</p>
+        <p><strong>Price per month (SAR):</strong> @Html.DisplayFor(model => model.monthPrice)</p>
         <p>
-            @if (ViewBag.isAdmin == true)
+            @foreach (var link in ViewBag.adminLinks)
             {
                 <a asp-action="Edit" asp-route-id="@Model?.id">Edit</a> <span>|</span>
             }
