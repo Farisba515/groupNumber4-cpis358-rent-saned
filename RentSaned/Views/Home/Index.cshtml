@@ -1,0 +1,159 @@
+@{
+    ViewData["Title"] = "Home";
+}
+<!-- Index.cshtml : Home page of Rent Saned -->
+
+@section Styles {
+    <style type="text/css">
+        table {
+            width: 100%;
+            border: 2px solid seagreen;
+        }
+
+        caption {
+            font-weight: bold;
+            padding: 8px;
+        }
+
+        th {
+            background-color: seagreen;
+            color: white;
+            padding: 10px;
+        }
+
+        td {
+            border: 1px solid lightgray;
+            padding: 8px;
+            text-align: center;
+        }
+    </style>
+}
+
+<h1 id="top">Welcome to Rent Saned</h1>
+<h2 id="greeting" class="center"></h2>
+<script>
+    var now = new Date();
+    var hour = now.getHours();
+
+    if (hour < 12) {
+        document.getElementById("greeting").innerHTML = "Good Morning!";
+    }
+    else if (hour < 18) {
+        document.getElementById("greeting").innerHTML = "Good Afternoon!";
+    }
+    else {
+        document.getElementById("greeting").innerHTML = "Good Evening!";
+    }
+</script>
+<p style="text-align: center; font-style: italic; color: gray;">Rent the medical equipment you need, for as long as you need it, without paying the full price.</p>
+<p class="center">
+    <a href="#idea">The Idea</a> |
+    <a href="#benefits">Benefits</a> |
+    <a href="#how">How It Works</a> |
+    <a href="#prices">Rental Prices</a>
+</p>
+<article>
+    <section id="idea">
+        <h2>The Idea</h2>
+        <p class="callout">When someone needs medical equipment for a short period of time, he can <strong>rent</strong> it instead of buying it.</p>
+
+        <h3>The Problem</h3>
+        <p>When you buy equipment at full price, it costs a lot of money, even though you do not need it for a <strong>lifetime</strong>.</p>
+
+        <h3>Our Solution</h3>
+        <p>Rent the equipment until you finish, then return it, all for a <strong>low price</strong>!</p>
+    </section>
+
+    <section id="benefits">
+        <h2>Benefits</h2>
+        <img id="equip" src="~/images/wheelchair.png" alt="Medical equipment"
+             width="250" height="250"
+             onmouseover="showNext()" onmouseout="showFirst()">
+        <p id="equipName" class="green">Wheelchair</p>
+        <p class="note">Move the mouse over the picture to see another item.</p>
+        <ul>
+            <li>Save money</li>
+            <li>No storage problem after you recover.</li>
+            <li>All equipment is clean and checked</li>
+            <li>Free delivery to your home.</li>
+        </ul>
+    </section>
+
+    <section id="how">
+        <h2>How It Works</h2>
+        <ol>
+            <li><a asp-controller="Home" asp-action="SignUp">Create an account</a>.</li>
+            <li>Choose the equipment you need:
+                <ul>
+                    <li>Mobility: wheelchair, crutches, walker</li>
+                    <li>Home care: hospital bed</li>
+                </ul>
+            </li>
+            <li>We deliver it to your door.</li>
+            <li>When you finish, we pick it up</li>
+        </ol>
+    </section>
+
+    <section id="prices">
+        <h2>Rental Prices</h2>
+        <table>
+            <caption>Rental Prices (SAR)</caption>
+            <thead>
+                <tr>
+                    <th>Item</th>
+                    <th>Per Day</th>
+                    <th>Per Week</th>
+                    <th>Per Month</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Wheelchair</td>
+                    <td>25</td>
+                    <td>120</td>
+                    <td>350</td>
+                </tr>
+                <tr>
+                    <td>Crutches</td>
+                    <td>10</td>
+                    <td>50</td>
+                    <td>120</td>
+                </tr>
+                <tr>
+                    <td>Hospital Bed</td>
+                    <td>60</td>
+                    <td>300</td>
+                    <td>900</td>
+                </tr>
+                <tr>
+                    <td>Walker</td>
+                    <td>15</td>
+                    <td>70</td>
+                    <td>180</td>
+                </tr>
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="4" class="green">A refundable deposit of 100 SAR is taken for every item.</td>
+                </tr>
+            </tfoot>
+        </table>
+        <p class="center">See all our equipment on the <a asp-controller="Equipments" asp-action="Index">Equipment page</a>.</p>
+
+        <h3>Wheelchair Rental Cost by Weeks</h3>
+        <script>
+            var price = 120;   // price of one week
+            var week;
+
+            document.writeln("<table>");
+            document.writeln("<tr><th>Weeks</th><th>Total (SAR)</th></tr>");
+
+            for (week = 1; week <= 4; week++) {
+                document.writeln("<tr><td>" + week + "</td><td>" + (week * price) + "</td></tr>");
+            }
+
+            document.writeln("</table>");
+        </script>
+    </section>
+</article>
+<p class="center note"><a href="#top">Back to top</a></p>
