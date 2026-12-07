@@ -164,15 +164,6 @@ table.equipment {
     color: tomato;
 }
 
-dt {
-    font-weight: bold;
-    color: skyblue;
-}
-
-dd {
-    margin-bottom: 8px;
-}
-
 /* long cookie values: show a scroll bar instead of going outside the box */
 ul.cookies {
     overflow: auto;
