@@ -1,6 +1,6 @@
 namespace RentSaned.Models
 {
-    // Customer: the data that comes from the Sign Up form
+    
     public class Customer
     {
         public int id { get; set; }

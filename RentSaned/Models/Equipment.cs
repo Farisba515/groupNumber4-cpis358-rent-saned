@@ -1,6 +1,6 @@
 namespace RentSaned.Models
 {
-    // Equipment: one medical item that the customer can rent
+    
     public class Equipment
     {
         public int id { get; set; }

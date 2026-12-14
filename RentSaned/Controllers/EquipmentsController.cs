@@ -19,7 +19,7 @@ namespace RentSaned.Controllers
             _context = context;
         }
 
-        // check if the logged in user is one of the admins (Session)
+        
         private bool IsAdmin()
         {
             var email = HttpContext.Session.GetString("email");
@@ -30,7 +30,7 @@ namespace RentSaned.Controllers
             return false;
         }
 
-        // make a list for the admin links: one item for an admin, empty for other users
+        
         private List<string> AdminLinks()
         {
             List<string> links = new List<string>();
@@ -41,7 +41,7 @@ namespace RentSaned.Controllers
             return links;
         }
 
-        // GET: Equipments
+        
         public async Task<IActionResult> Index()
         {
             ViewBag.adminLinks = AdminLinks();
@@ -50,13 +50,13 @@ namespace RentSaned.Controllers
                         Problem("Entity set 'ApplicationDbContext.Equipment'  is null.");
         }
 
-        // GET: Equipments/SearchForm
+       
         public async Task<IActionResult> SearchForm()
         {
             return View();
         }
 
-        // POST: Equipments/ShowSearchFormResult
+        
         public async Task<IActionResult> ShowSearchFormResult(String SearchEquipment)
         {
             if (SearchEquipment == null)
@@ -71,7 +71,7 @@ namespace RentSaned.Controllers
                         Problem("Entity set 'ApplicationDbContext.Equipment'  is null.");
         }
 
-        // GET: Equipments/Details/5
+        
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null || _context.Equipment == null)
@@ -90,10 +90,10 @@ namespace RentSaned.Controllers
             return View(equipment);
         }
 
-        // GET: Equipments/Create
+        
         public IActionResult Create()
         {
-            // only the admins can add a new item (Session)
+            
             if (IsAdmin() == false)
             {
                 return RedirectToAction("Login", "Home");
@@ -101,7 +101,7 @@ namespace RentSaned.Controllers
             return View();
         }
 
-        // POST: Equipments/Create
+        
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("id,name,category,dayPrice,weekPrice,monthPrice")] Equipment equipment)
@@ -120,10 +120,10 @@ namespace RentSaned.Controllers
             return View(equipment);
         }
 
-        // GET: Equipments/Edit/5
+        
         public async Task<IActionResult> Edit(int? id)
         {
-            // only the admins can edit an item (Session)
+            
             if (IsAdmin() == false)
             {
                 return RedirectToAction("Login", "Home");
@@ -142,7 +142,7 @@ namespace RentSaned.Controllers
             return View(equipment);
         }
 
-        // POST: Equipments/Edit/5
+        
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, [Bind("id,name,category,dayPrice,weekPrice,monthPrice")] Equipment equipment)
@@ -173,10 +173,10 @@ namespace RentSaned.Controllers
             return View(equipment);
         }
 
-        // GET: Equipments/Delete/5
+        
         public async Task<IActionResult> Delete(int? id)
-        {
-            // only the admins can delete an item (Session)
+        
+            
             if (IsAdmin() == false)
             {
                 return RedirectToAction("Login", "Home");
@@ -197,7 +197,7 @@ namespace RentSaned.Controllers
             return View(equipment);
         }
 
-        // POST: Equipments/Delete/5
+        
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
