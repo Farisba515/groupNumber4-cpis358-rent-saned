@@ -1,4 +1,4 @@
-// script.js : external JavaScript file for Rent Saned
+
 function showNext() {
     document.getElementById("equip").src = "/images/walker.png";
     document.getElementById("equipName").innerHTML = "Walker";
@@ -34,7 +34,7 @@ function validateLoginForm() {
         passField.style.borderColor = "seagreen";
     }
 
-    // the server (ASP.NET) checks the email and the password
+   
     feedback.style.color = "lightgreen";
     feedback.innerHTML = "Checking your account...";
     return true;
@@ -113,7 +113,7 @@ function validateSignUpForm() {
         districField.style.borderColor = "seagreen";
     }
 
-    // the server (ASP.NET) saves the new account in the database
+    
     feedback.style.color = "lightgreen";
     feedback.innerHTML = "Creating your account...";
     return true;
