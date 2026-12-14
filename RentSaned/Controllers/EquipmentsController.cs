@@ -174,7 +174,7 @@ namespace RentSaned.Controllers
         }
 
         
-        public async Task<IActionResult> Delete(int? id)
+        public async Task<IActionResult> Delete(int? id) { 
         
             
             if (IsAdmin() == false)
